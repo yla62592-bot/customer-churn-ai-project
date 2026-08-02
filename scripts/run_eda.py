@@ -397,8 +397,8 @@ def build_insights_md(
     monthly_no = monthly_by_churn.loc["No", "mean"]
     lines.append(
         f"6. **Churned customers pay more per month on average.** Average monthly charges are "
-        f"**${monthly_yes:.2f}** for churned customers versus **${monthly_no:.2f}** for retained "
-        f"customers, a difference of **${monthly_yes - monthly_no:.2f}/month**."
+        f"**\\${monthly_yes:.2f}** for churned customers versus **\\${monthly_no:.2f}** for retained "
+        f"customers, a difference of **\\${monthly_yes - monthly_no:.2f}/month**."
     )
 
     payment_max_label, payment_max_val = churn_by_payment.idxmax(), churn_by_payment.max()

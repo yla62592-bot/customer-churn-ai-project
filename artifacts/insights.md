@@ -17,7 +17,7 @@ Out of **7043** customers in the cleaned dataset, **1869** have churned, for an 
 3. **Lack of tech support correlates with higher churn.** Customers without tech support churn at **41.6%**, compared to **15.2%** for those with it — a 26.5% gap.
 4. **Lack of online security correlates with higher churn.** Customers without online security churn at **41.8%**, compared to **14.6%** for those with it — a 27.2% gap.
 5. **Internet service type is associated with different churn levels.** 'Fiber optic' customers churn at **41.9%**, the highest of any internet service group, compared to **7.4%** for 'No'.
-6. **Churned customers pay more per month on average.** Average monthly charges are **$74.44** for churned customers versus **$61.27** for retained customers, a difference of **$13.18/month**.
+6. **Churned customers pay more per month on average.** Average monthly charges are **\$74.44** for churned customers versus **\$61.27** for retained customers, a difference of **\$13.18/month**.
 7. **Payment method correlates with churn.** 'Electronic check' has the highest churn rate at **45.3%**, compared to **15.2%** for 'Credit card (automatic)'.
 8. **Senior citizens churn at a higher rate.** Senior citizens churn at **41.7%**, compared to **23.6%** for non-senior customers — a 18.1% gap.
 9. **Customers without a partner or dependents churn more.** Customers without a partner churn at **33.0%** vs **19.7%** with a partner (13.3% gap); customers without dependents churn at **31.3%** vs **15.5%** with dependents (15.8% gap).
