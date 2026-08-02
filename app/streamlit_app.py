@@ -8,6 +8,20 @@ not require an LLM API key to view the dashboard or make predictions.
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+# `streamlit run app/streamlit_app.py` executes this file as a top-level
+# script, so Python puts this file's own directory (app/) on sys.path[0] —
+# not the project root. Without this, `from app import components` fails
+# with "ModuleNotFoundError: No module named 'app'" because no directory on
+# sys.path contains an `app` package. This mirrors the same bootstrap used
+# in scripts/run_analyst_crew.py, run_scientist_crew.py, and
+# run_pipeline_flow.py for the same reason.
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 import streamlit as st
 
 from app import components as C
