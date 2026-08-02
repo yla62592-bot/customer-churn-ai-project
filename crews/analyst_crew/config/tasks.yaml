@@ -1,0 +1,58 @@
+inspect_and_clean_task:
+  description: >
+    Using your tools only (never write new cleaning logic yourself): first
+    call the Inspect Raw Dataset tool to inspect data/raw/customer_churn.csv
+    read-only, then call the Clean Dataset tool to produce a cleaned
+    dataset. Do not modify the raw CSV directly and do not delete any rows
+    yourself — the cleaning script decides what happens to the data. Report
+    exactly what each tool returned, including every artifact file it
+    verified, and stop and clearly report failure if either tool reports
+    success=false.
+  expected_output: >
+    A clear report stating whether inspection and cleaning both succeeded,
+    listing the verified artifact paths (data/processed/clean_data.csv,
+    data/processed/customer_ids.csv, artifacts/cleaning_report.md), or a
+    precise explanation of what failed and why.
+  agent: data_quality_agent
+
+create_and_validate_contract_task:
+  description: >
+    Using your tools only: call the Create Dataset Contract tool to generate
+    artifacts/dataset_contract.json from the cleaned dataset, then call the
+    Validate Cleaned Dataset Against Contract tool to confirm the cleaned
+    dataset actually satisfies every constraint in that contract. Do not
+    write your own validation logic. Report failure clearly if either tool
+    reports success=false or if any contract constraint is violated.
+  expected_output: >
+    A clear report confirming artifacts/dataset_contract.json was created
+    and that the cleaned dataset was confirmed to match the contract (row
+    count, required columns, no missing values, numeric TotalCharges,
+    allowed Churn values), or a precise explanation of any mismatch.
+  agent: data_contract_agent
+
+run_eda_task:
+  description: >
+    Using your tools only: call the Run EDA tool to produce the HTML EDA
+    report, chart images, and business insights document from the cleaned,
+    contract-validated dataset. Do not invent any statistic yourself — only
+    report figures that the tool's output confirms were calculated from the
+    dataset. Report failure clearly if the tool reports success=false or if
+    any expected chart, report, or insights file is missing.
+  expected_output: >
+    A clear report confirming artifacts/eda_report.html, artifacts/insights.md,
+    and all 9 chart images under artifacts/charts/ were produced, including
+    the overall churn rate as calculated by the tool, or a precise
+    explanation of what is missing.
+  agent: business_insights_agent
+
+final_validation_task:
+  description: >
+    Using the Validate Analyst Outputs tool only, confirm that every
+    required analyst-stage output file exists: data/processed/clean_data.csv,
+    artifacts/eda_report.html, artifacts/insights.md, and
+    artifacts/dataset_contract.json. Do not guess or assume a file exists —
+    only report what the tool verifies.
+  expected_output: >
+    A final checklist confirming each of the four required files exists, or
+    a clear list of exactly which files are missing.
+  agent: business_insights_agent

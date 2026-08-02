@@ -12,7 +12,6 @@ excluded from every statistical calculation.
 
 import base64
 import json
-from datetime import datetime, timezone
 from pathlib import Path
 
 import matplotlib
@@ -208,8 +207,6 @@ def build_html_report(
     numeric_relationship_stats: dict[str, pd.DataFrame],
     chart_paths: dict[str, Path],
 ) -> str:
-    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-
     charts_html = ""
     for title, path in chart_paths.items():
         b64 = image_to_base64(path)
@@ -263,7 +260,7 @@ def build_html_report(
 <body>
 <header>
   <h1>Telco Customer Churn — Exploratory Data Analysis</h1>
-  <p>Generated {generated_at} · Source: data/processed/clean_data.csv · {total_customers} customers</p>
+  <p>Source: data/processed/clean_data.csv · {total_customers} customers</p>
 </header>
 <main>
 
