@@ -1,0 +1,74 @@
+validate_modeling_inputs_task:
+  description: >
+    Using your Validate Modeling Inputs tool only: confirm that
+    data/processed/clean_data.csv satisfies every constraint in
+    artifacts/dataset_contract.json, that every required feature column
+    exists, and that row_id is excluded from the modeling feature set (it
+    must be listed as an identifier and a forbidden model feature in the
+    contract, never as a feature). Do not write your own validation logic.
+    Stop and clearly report failure if the tool reports success=false.
+  expected_output: >
+    A clear report confirming the cleaned dataset matches the contract and
+    that row_id is correctly excluded from modeling features, or a precise
+    list of every issue found.
+  agent: feature_engineering_agent
+
+run_training_pipeline_task:
+  description: >
+    Using your Run Training Pipeline tool only: run the existing training
+    pipeline to perform feature engineering and train both Logistic
+    Regression and Random Forest with deterministic random seeds. Do not
+    write your own training or preprocessing code. Confirm both models
+    trained successfully and that every expected output file
+    (data/processed/features.csv, artifacts/model.joblib,
+    artifacts/evaluation_report.md, artifacts/model_card.md,
+    artifacts/model_metrics.json) was produced. Report failure clearly if
+    the tool reports success=false.
+  expected_output: >
+    A clear report confirming both models trained successfully and every
+    expected output file was verified, or a precise explanation of what
+    failed.
+  agent: model_training_agent
+
+validate_features_and_prevent_leakage_task:
+  description: >
+    Using your Validate Features CSV tool only: confirm data/processed/features.csv
+    is correct, that row_id appears only for traceability and never as a
+    trained model feature, that the train/test split is deterministic and
+    stratified, and that preprocessing was fit only on the training split
+    with no data leakage into the test set or full dataset. Report failure
+    clearly if the tool reports success=false or lists any issues.
+  expected_output: >
+    A clear report confirming no data leakage occurred, the split is
+    deterministic and stratified, and row_id is excluded from model
+    features, or a precise list of every issue found.
+  agent: feature_engineering_agent
+
+validate_metrics_and_model_task:
+  description: >
+    Using your Validate Model Metrics and Validate And Load Model tools:
+    review artifacts/model_metrics.json, compare Logistic Regression and
+    Random Forest on ROC-AUC, recall, precision, F1, and accuracy, confirm
+    the chosen model matches the highest ROC-AUC, and then load
+    artifacts/model.joblib yourself to confirm it still predicts correctly
+    on real data. Report failure clearly if either tool reports
+    success=false.
+  expected_output: >
+    A clear metric comparison table or summary, confirmation that the
+    chosen model is justified by ROC-AUC, and confirmation that the saved
+    model loads and predicts correctly, or a precise explanation of any
+    problem found.
+  agent: model_evaluation_agent
+
+final_scientist_validation_task:
+  description: >
+    Using the Validate Scientist Outputs tool only, confirm that every
+    required Data Scientist-stage output file exists:
+    data/processed/features.csv, artifacts/model.joblib,
+    artifacts/evaluation_report.md, artifacts/model_card.md, and
+    artifacts/model_metrics.json. Do not guess or assume a file exists —
+    only report what the tool verifies.
+  expected_output: >
+    A final checklist confirming each of the five required files exists, or
+    a clear list of exactly which files are missing.
+  agent: model_evaluation_agent
