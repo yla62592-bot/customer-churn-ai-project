@@ -6,3 +6,4 @@ joblib
 crewai
 pyyaml
 pytest
+streamlit
