@@ -1,0 +1,328 @@
+{
+  "dataset": {
+    "name": "telco_customer_churn",
+    "version": "1.0.0",
+    "source_file": "data/raw/customer_churn.csv",
+    "cleaned_file": "data/processed/clean_data.csv",
+    "row_count": 7043,
+    "column_count": 21,
+    "target_column": "Churn",
+    "unique_row_identifier": "row_id"
+  },
+  "columns": [
+    {
+      "name": "row_id",
+      "data_type": "integer",
+      "role": "identifier",
+      "nullable": false,
+      "allowed_values": null,
+      "min_value": 0.0,
+      "max_value": 7042.0,
+      "description": "Sequential row identifier assigned during cleaning; used only for traceability back to customerID, never as a model feature."
+    },
+    {
+      "name": "gender",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "Female",
+        "Male"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Customer's gender as recorded by the provider."
+    },
+    {
+      "name": "SeniorCitizen",
+      "data_type": "integer",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": null,
+      "min_value": 0.0,
+      "max_value": 1.0,
+      "description": "Whether the customer is a senior citizen (1) or not (0)."
+    },
+    {
+      "name": "Partner",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "No",
+        "Yes"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Whether the customer has a partner."
+    },
+    {
+      "name": "Dependents",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "No",
+        "Yes"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Whether the customer has dependents."
+    },
+    {
+      "name": "tenure",
+      "data_type": "integer",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": null,
+      "min_value": 0.0,
+      "max_value": 72.0,
+      "description": "Number of months the customer has stayed with the company."
+    },
+    {
+      "name": "PhoneService",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "No",
+        "Yes"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Whether the customer subscribes to phone service."
+    },
+    {
+      "name": "MultipleLines",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "No",
+        "No phone service",
+        "Yes"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Whether the customer has multiple phone lines."
+    },
+    {
+      "name": "InternetService",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "DSL",
+        "Fiber optic",
+        "No"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Type of internet service subscribed to (DSL, Fiber optic, or none)."
+    },
+    {
+      "name": "OnlineSecurity",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Whether the customer subscribes to online security add-on."
+    },
+    {
+      "name": "OnlineBackup",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Whether the customer subscribes to online backup add-on."
+    },
+    {
+      "name": "DeviceProtection",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Whether the customer subscribes to device protection add-on."
+    },
+    {
+      "name": "TechSupport",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Whether the customer subscribes to tech support add-on."
+    },
+    {
+      "name": "StreamingTV",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Whether the customer subscribes to streaming TV."
+    },
+    {
+      "name": "StreamingMovies",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "No",
+        "No internet service",
+        "Yes"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Whether the customer subscribes to streaming movies."
+    },
+    {
+      "name": "Contract",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "Month-to-month",
+        "One year",
+        "Two year"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "The customer's contract term."
+    },
+    {
+      "name": "PaperlessBilling",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "No",
+        "Yes"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Whether the customer uses paperless billing."
+    },
+    {
+      "name": "PaymentMethod",
+      "data_type": "string",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": [
+        "Bank transfer (automatic)",
+        "Credit card (automatic)",
+        "Electronic check",
+        "Mailed check"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "The customer's payment method."
+    },
+    {
+      "name": "MonthlyCharges",
+      "data_type": "float",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": null,
+      "min_value": 18.25,
+      "max_value": 118.75,
+      "description": "The amount charged to the customer monthly, in dollars."
+    },
+    {
+      "name": "TotalCharges",
+      "data_type": "float",
+      "role": "feature",
+      "nullable": false,
+      "allowed_values": null,
+      "min_value": 0.0,
+      "max_value": 8684.8,
+      "description": "The total amount charged to the customer over their tenure, in dollars."
+    },
+    {
+      "name": "Churn",
+      "data_type": "string",
+      "role": "target",
+      "nullable": false,
+      "allowed_values": [
+        "No",
+        "Yes"
+      ],
+      "min_value": null,
+      "max_value": null,
+      "description": "Whether the customer churned (left the company) during the observation period. Prediction target."
+    }
+  ],
+  "assumptions": [
+    "customerID was removed from the modeling dataset and preserved separately in data/processed/customer_ids.csv, joinable via row_id.",
+    "row_id is used only for traceability and must not be used as a model feature.",
+    "TotalCharges missing values occurred only when tenure == 0 (new customers with no billing history yet) and were filled with 0.",
+    "The Churn target must contain only 'Yes' and 'No'.",
+    "Rows that appear duplicated after removing customerID represent different customers with coincidentally identical profiles and must not be removed automatically.",
+    "Structural categories such as 'No internet service' and 'No phone service' are valid categorical values, not missing values."
+  ],
+  "validation_constraints": {
+    "expected_row_count": 7043,
+    "required_columns": [
+      "gender",
+      "SeniorCitizen",
+      "Partner",
+      "Dependents",
+      "tenure",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod",
+      "MonthlyCharges",
+      "TotalCharges",
+      "Churn"
+    ],
+    "forbidden_model_features": [
+      "row_id"
+    ],
+    "no_missing_values": true,
+    "total_charges_must_be_numeric": true,
+    "tenure_minimum": 0,
+    "monthly_charges_minimum": 0,
+    "total_charges_minimum": 0,
+    "churn_allowed_values": [
+      "Yes",
+      "No"
+    ]
+  }
+}
