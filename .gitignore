@@ -44,3 +44,6 @@ data/processed/*
 # Trained model artifacts (reports/contracts in artifacts/ ARE tracked)
 *.pkl
 *.joblib
+
+# Deliverable videos (large binary, not tracked)
+docs/deliverables/*.mov
