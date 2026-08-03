@@ -20,7 +20,11 @@
 
 ## Pending
 
-- [ ] **Pull Request** — open the PR for this branch against `main`.
-- [ ] **10–12 slide presentation** — not yet created.
-- [ ] **Demo video (up to 5 minutes)** — not yet recorded.
+- [x] **Pull Request** — completed and merged into `main`.
+- [x] **10–12 slide presentation** — completed and saved in `docs/deliverables/`.
+- [x] **Demo video (up to 5 minutes)** — completed, 4:01 minutes, shared via Google Drive.
 - [ ] **Final submission** — not yet submitted.
+
+## Demo Video Link
+
+[Open the demo video](https://drive.google.com/file/d/17ApB76ANRdgHpoBf-d9PihPC6gz38jYO/view?usp=share_link)
